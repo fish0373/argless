@@ -17,9 +17,21 @@ Use ↑ and ↓ to move and Enter to select. **Execute** is highlighted first. P
 
 > **Privacy** — Argless sends your requests and **Edit with AI** instructions to the selected provider without masking them. Keep passwords, tokens and other sensitive information out of your input. Use environment variable names or placeholders instead.
 
+## Install with Homebrew (recommended)
+
+On macOS or Linux, run the following commands once. If your version of Homebrew does not have `brew trust`, skip the second command.
+
+```sh
+brew tap fish0373/argless
+brew trust --formula fish0373/argless/argless
+brew install argless
+```
+
+Homebrew installs a verified prebuilt binary for ARM64 or x86-64. No Go installation is required. See the [installation guide](doc/installation.md) for upgrades and manual installation.
+
 ## Quick start
 
-After [installing Argless](doc/installation.md), run `argless init` in a terminal. Choose [Codex CLI or an API provider](doc/providers.md), then select a model, an **Execution mode** and whether to **Explain command**. The first choices are **Ask all** and **Yes**. Try a preview before running your first command.
+Run `argless init` in a terminal. Choose [Codex CLI or an API provider](doc/providers.md), then select a model, an **Execution mode** and whether to **Explain command**. The first choices are **Ask all** and **Yes**. Try a preview before running your first command.
 
 ```sh
 argless --print find 'list all .go files under the current directory'

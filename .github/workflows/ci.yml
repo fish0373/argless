@@ -56,6 +56,9 @@ jobs:
         run: |
           cd "$RUNNER_TEMP/dist"
           sha256sum -c SHA256SUMS
+          mkdir "$RUNNER_TEMP/check-binary"
+          tar -xzf argless_linux_amd64.tar.gz -C "$RUNNER_TEMP/check-binary"
+          "$RUNNER_TEMP/check-binary/argless" --version | grep -Fx "argless version ${GITHUB_REF_NAME#v}"
           tar -xzf argless_source.tar.gz -C "$RUNNER_TEMP"
           cd "$RUNNER_TEMP/argless-$GITHUB_REF_NAME"
           export GOTOOLCHAIN=local GOPROXY=off GOMODCACHE="$RUNNER_TEMP/empty-modules"
@@ -78,7 +81,7 @@ jobs:
           ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }}
       - name: Update Homebrew formula
         run: |
-          python3 .github/update-tap.py "$GITHUB_REF_NAME" "$RUNNER_TEMP/dist/argless_source.tar.gz" homebrew-tap/Formula/argless.rb
+          python3 .github/update-tap.py "$GITHUB_REF_NAME" "$RUNNER_TEMP/dist" homebrew-tap/Formula/argless.rb
           cd homebrew-tap
           ruby -c Formula/argless.rb
           git add Formula/argless.rb

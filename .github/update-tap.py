@@ -1,11 +1,11 @@
-"""Update the Argless tap using the source archive published by this build."""
+"""Update the Argless tap using the binary archives published by this build."""
 
 import hashlib
 import re
 import sys
 from pathlib import Path
 
-tag, archive, formula = sys.argv[1:]
+tag, dist, formula = sys.argv[1:]
 pattern = r"v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
 
 
@@ -18,18 +18,27 @@ def version(value):
 
 path = Path(formula)
 text = path.read_text()
-base = "https://github.com/fish0373/argless/releases/download/"
-source = "argless_source.tar.gz"
-urls = re.findall(r'^  url "' + re.escape(base) + r'([^/]+)/' + re.escape(source) + r'"$', text, re.M)
-hashes = re.findall(r'^  sha256 "([0-9a-f]{64})"$', text, re.M)
-if len(urls) != 1 or len(hashes) != 1:
-    raise SystemExit("Expected one Argless release URL and SHA-256")
-old = urls[0]
-digest = hashlib.sha256(Path(archive).read_bytes()).hexdigest()
+versions = re.findall(r'^  version "([^"]+)"$', text, re.M)
+if len(versions) != 1:
+    sys.exit("Expected one formula version")
+old = "v" + versions[0]
 if version(tag) < version(old):
     sys.exit("Refusing to downgrade the tap")
-if tag == old and digest != hashes[0]:
-    sys.exit("The published checksum changed for the same version")
-if tag != old:
-    text = text.replace(base + old + "/", base + tag + "/")
-    path.write_text(text.replace(hashes[0], digest))
+
+for system in ("darwin", "linux"):
+    for arch in ("amd64", "arm64"):
+        name = f"argless_{system}_{arch}.tar.gz"
+        digest = hashlib.sha256((Path(dist) / name).read_bytes()).hexdigest()
+        url = "https://github.com/fish0373/argless/releases/download/v#{version}/" + name
+        block = r'^(      url "' + re.escape(url) + r'"\n      sha256 ")[0-9a-f]{64}"$'
+        text, count = re.subn(block, rf'\g<1>{digest}"', text, flags=re.M)
+        if count != 1:
+            sys.exit(f"Expected one URL and SHA-256 for {name}")
+
+if tag == old:
+    if text != path.read_text():
+        sys.exit("The published checksums changed for the same version")
+else:
+    text = text.replace(f'  version "{old[1:]}"', f'  version "{tag[1:]}"')
+    text = re.sub(r"^  revision [0-9]+\n", "", text, flags=re.M)
+    path.write_text(text)

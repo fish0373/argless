@@ -13,7 +13,7 @@ brew install argless
 argless --version
 ```
 
-The formula builds from the release source archive. To upgrade, run `brew update` followed by `brew upgrade argless`.
+Homebrew verifies the SHA-256 checksum and installs the prebuilt binary for your platform. You do not need Go. To upgrade, run `brew update` followed by `brew upgrade argless`.
 
 ## Release binaries
 
