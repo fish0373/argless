@@ -2,6 +2,19 @@
 
 Argless supports macOS and Linux on AMD64 and ARM64. Run `uname -s` and `uname -m` to identify your platform.
 
+## Homebrew
+
+Run these commands once to add the tap and install Argless. Skip the trust step if your Homebrew version predates it.
+
+```sh
+brew tap fish0373/argless
+brew trust --formula fish0373/argless/argless
+brew install argless
+argless --version
+```
+
+The formula builds from the release source archive. To upgrade, run `brew update` followed by `brew upgrade argless`.
+
 ## Release binaries
 
 Choose an archive from [GitHub Releases](https://github.com/fish0373/argless/releases) matching your OS and architecture. Use `darwin` for macOS and `linux` for Linux. Choose `amd64` for x86-64 or `arm64` for Apple Silicon and other ARM64 systems. Compare the archive's SHA-256 checksum with the entry in `SHA256SUMS` before extracting it. Place the extracted `argless` executable in a directory on your `PATH`.
