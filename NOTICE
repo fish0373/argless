@@ -1,0 +1,16 @@
+Argless
+Copyright (C) 2026 RongWu (fish0373)
+SPDX-License-Identifier: GPL-3.0-only
+
+Argless is free software. You can redistribute it and/or modify it under
+the terms of the GNU General Public License as published by the Free
+Software Foundation, version 3 only.
+
+Argless is distributed in the hope that it will be useful, but WITHOUT
+ANY WARRANTY, without even the implied warranty of MERCHANTABILITY or
+FITNESS FOR A PARTICULAR PURPOSE. See LICENSE for the full terms.
+
+The corresponding source is available in the argless_source.tar.gz
+attachment of the same release at https://github.com/fish0373/argless/releases.
+Third-party components retain their own licenses. See THIRD_PARTY_NOTICES.txt
+in the release archives.

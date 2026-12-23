@@ -1,0 +1,71 @@
+name: CI and release
+
+on:
+  push:
+    branches: [dev]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  pull_request:
+    branches: [dev, main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 'stable'
+      - run: go test -race -count=1 ./...
+      - run: go vet ./...
+
+  govulncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 'stable'
+      - name: Scan release targets for known Go vulnerabilities
+        run: bash .github/govulncheck.sh
+
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: [test, govulncheck]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 'stable'
+          cache: false
+      - name: Package source, licenses and macOS and Linux binaries
+        run: bash .github/package.sh "$RUNNER_TEMP/dist" "$GITHUB_REF_NAME"
+      - name: Verify release checksums and rebuild from the source archive
+        run: |
+          cd "$RUNNER_TEMP/dist"
+          sha256sum -c SHA256SUMS
+          tar -xzf argless_source.tar.gz -C "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/argless-$GITHUB_REF_NAME"
+          export GOTOOLCHAIN=local GOPROXY=off GOMODCACHE="$RUNNER_TEMP/empty-modules"
+          go build -mod=vendor -o "$RUNNER_TEMP/rebuilt" .
+          "$RUNNER_TEMP/rebuilt" --version | grep -F 'GPL-3.0-only'
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "$GITHUB_REF_NAME" \
+            --notes "Argless is licensed under GPL-3.0-only. Download argless_source.tar.gz below for the corresponding source and build scripts." \
+            "$RUNNER_TEMP"/dist/*

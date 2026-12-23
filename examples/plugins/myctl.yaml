@@ -1,0 +1,4 @@
+usage: |-
+  myctl jobs list --team <team> [--status running|failed]
+  List jobs for a team, optionally filtered by status.
+helpArgs: [jobs, list, -h]
