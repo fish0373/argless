@@ -65,7 +65,7 @@ func TestInitProviders(t *testing.T) {
 		}, 200, verified)
 		if err := configure(answers(t, "secret-"+tc.choice), func(title string, models []string, selected int) (int, error) {
 			if title == "Provider" {
-				if !slices.Equal(models, []string{"OpenAI (API)", "Google Gemini (API)", "Anthropic (API)", "Codex CLI (Subscription)"}) {
+				if !slices.Equal(models, []string{"OpenAI (API)", "Google Gemini (API)", "Anthropic (API)", "Codex CLI (Subscription)", "Claude Code (Subscription)"}) {
 					t.Fatal(models)
 				}
 				keys := strings.Repeat("\x1b[B", index) + "\r"

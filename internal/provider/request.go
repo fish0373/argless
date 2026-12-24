@@ -17,6 +17,9 @@ type Request struct {
 }
 
 func Respond(cfg settings.Config, messages []Message) (string, error) {
+	if cfg.Provider == "claude" {
+		return claudeComplete(Request{Model: cfg.Model, Messages: messages, interactive: cfg.Interactive}, cfg.Debug)
+	}
 	if cfg.Provider == "codex" {
 		return codexComplete(Request{Model: cfg.Model, Messages: messages, interactive: cfg.Interactive}, cfg.Debug)
 	}

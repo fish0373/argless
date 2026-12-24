@@ -31,7 +31,7 @@ Homebrew installs a verified prebuilt binary for ARM64 or x86-64. No Go installa
 
 ## Quick start
 
-Run `argless init` in a terminal. Choose [Codex CLI or an API provider](doc/providers.md), then select a model, an **Execution mode** and whether to **Explain command**. The first choices are **Ask all** and **Yes**. Try a preview before running your first command.
+Run `argless init` in a terminal. Choose [Claude Code, Codex CLI or an API provider](doc/providers.md), then select a model, an **Execution mode** and whether to **Explain command**. The first choices are **Ask all** and **Yes**. Try a preview before running your first command.
 
 ```sh
 argless --print find 'list all .go files under the current directory'

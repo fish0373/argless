@@ -43,6 +43,9 @@ func (p API) Credential() (string, string) {
 }
 
 func Connection(cfg settings.Config) (base, key, model string, err error) {
+	if cfg.Provider == "claude" {
+		return "", "", "", errors.New("API access is disabled for Claude Code")
+	}
 	if cfg.Provider == "codex" {
 		return "", "", "", errors.New("API access is disabled for Codex CLI")
 	}

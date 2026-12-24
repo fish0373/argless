@@ -28,7 +28,7 @@ func ChildEnv() []string {
 	return slices.DeleteFunc(os.Environ(), func(s string) bool {
 		name, _, _ := strings.Cut(s, "=")
 		switch name {
-		case "CODEX_API_KEY", "OPENAI_API_KEY", "ARGLESS_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN":
+		case "CODEX_API_KEY", "OPENAI_API_KEY", "ARGLESS_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN":
 			return true
 		}
 		return false

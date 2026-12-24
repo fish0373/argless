@@ -29,7 +29,7 @@ func Text(text, key string) string {
 		return ""
 	}
 	keys := []string{key}
-	for _, name := range []string{"ARGLESS_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CODEX_API_KEY"} {
+	for _, name := range []string{"ARGLESS_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY", "GEMINI_API_KEY", "ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "CLAUDE_CODE_OAUTH_TOKEN", "CODEX_API_KEY"} {
 		if v := strings.TrimSpace(os.Getenv(name)); v != "" {
 			keys = append(keys, v)
 		}
