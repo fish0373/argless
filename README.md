@@ -19,12 +19,10 @@ Use ↑ and ↓ to move and Enter to select. **Execute** is highlighted first. P
 
 ## Install with Homebrew (recommended)
 
-On macOS or Linux, run the following commands once. If your version of Homebrew does not have `brew trust`, skip the second command.
+On macOS or Linux, install Argless with the following command.
 
 ```sh
-brew tap fish0373/argless
-brew trust --formula fish0373/argless/argless
-brew install argless
+brew install fish0373/argless/argless
 ```
 
 Homebrew installs a verified prebuilt binary for ARM64 or x86-64. No Go installation is required. See the [installation guide](doc/installation.md) for upgrades and manual installation.
