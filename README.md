@@ -29,7 +29,28 @@ Homebrew installs a verified prebuilt binary for ARM64 or x86-64. No Go installa
 
 ## Quick start
 
-Run `argless init` in a terminal. Choose [Claude Code, Codex CLI or an API provider](doc/providers.md), then select a model, an **Execution mode** and whether to **Explain command**. The first choices are **Ask all** and **Yes**. Try a preview before running your first command.
+### 1. Initialize Argless
+
+If you use a subscription, sign in first with `claude auth login` or `codex login`. If you use an API provider, have your API key ready.
+
+Start the interactive setup wizard in your terminal.
+
+```sh
+argless init
+```
+
+Use ↑ and ↓ to move and Enter to confirm each choice.
+
+1. **Provider** — Choose Claude Code or Codex CLI for subscription access. For OpenAI, Google Gemini or Anthropic API access, Argless checks [supported environment variables](doc/providers.md#api-providers) and prompts for a key if needed.
+2. **Model** — Select a model or use the subscription CLI’s default.
+3. **Execution mode** — Choose **Ask all** to review every command before it runs.
+4. **Explain command** — Choose **Yes** to see a short explanation before each interactive command preview.
+
+Argless saves your choices to `~/.argless/config.yaml`. Run `argless config` to change them later.
+
+### 2. Preview your first command
+
+Use `--print` to check that your provider responds without executing the suggested command.
 
 ```sh
 argless --print find 'list all .go files under the current directory'
