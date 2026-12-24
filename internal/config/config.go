@@ -97,7 +97,7 @@ func editSection(section int, ask func(string, bool) (string, error), pick menu.
 			return err
 		}
 		cursor = choice
-		if section == providerSection && cfg.Provider == "codex" && choice == 2 {
+		if section == providerSection && subscription(cfg.Provider) && choice == 2 {
 			// Reopening the section refreshes the status without saving.
 			continue
 		}
@@ -120,8 +120,13 @@ func editSection(section int, ask func(string, bool) (string, error), pick menu.
 }
 
 func providerOptions(cfg settings.Config) ([]string, error) {
-	if cfg.Provider == "codex" {
-		_, err := provider.CheckCodex(os.TempDir())
+	if subscription(cfg.Provider) {
+		var err error
+		if cfg.Provider == "claude" {
+			_, err = provider.CheckClaude(os.TempDir())
+		} else {
+			_, err = provider.CheckCodex(os.TempDir())
+		}
 		status := "Logged"
 		if err != nil {
 			status = "Not logged in"
@@ -156,8 +161,8 @@ func editProvider(choice int, fields *settings.Document, cfg settings.Config, as
 			return err
 		}
 	case 1:
-		if cfg.Provider == "codex" {
-			model, err := chooseCodexModel(ask, pick)
+		if subscription(cfg.Provider) {
+			model, err := chooseSubscriptionModel(cfg.Provider, ask, pick)
 			if err != nil {
 				return err
 			}

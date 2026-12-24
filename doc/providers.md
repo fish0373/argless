@@ -20,6 +20,27 @@ Argless checks the login before each request. Generation, regeneration and expla
 
 Use a recent Codex CLI with `--ignore-user-config` (tested with 0.177.4). Argless runs it in a temporary directory with ephemeral sessions, a read-only sandbox, and shell tools, apps, plugins, hooks and web search disabled. The default model is the CLI built-in default because user configuration is ignored. Only the final message is used. Each invocation has a two-minute timeout. Open **Provider & Model** to see **Login Status**. Select the status to refresh it.
 
+## Claude Code with a Claude subscription
+
+Install the official [Claude Code CLI](https://code.claude.com/docs/en/setup) and sign in directly with your Claude account.
+
+```sh
+claude auth login
+claude auth status
+argless config
+```
+
+Choose **Provider & Model → Provider → Claude Code (Subscription)**, or select it during `argless init`. Choose the CLI default, Sonnet, Opus, Haiku or a custom model ID. These shortcuts are not a live account catalog. Claude Code checks availability on first use.
+
+```yaml
+provider: claude
+model: default
+```
+
+Argless checks the local login before each request. It runs `claude -p` in a temporary directory with restricted mode, built-in tools disabled, MCP tools denied and session persistence off. Use a recent CLI supporting `--restricted`. Argless does not store subscription tokens or fall back to an API provider. For API keys, choose **Anthropic (API)** separately.
+
+Prompts go to Anthropic. Your plan limits and [usage credit settings](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans) apply. Check your account before using this integration if you want to avoid additional charges.
+
 ## API providers
 
 In `argless init`, choose **OpenAI (API)**, **Google Gemini (API)** or **Anthropic (API)**. Argless detects the selected provider's environment variable, prints its name and skips the key prompt. Otherwise, paste the API key without the `Bearer` prefix at the hidden prompt. Argless checks the credential using the provider's model list endpoint and shows the returned model IDs. Use ↑ and ↓ to move through the list, and Enter to select. Both menus end with **Cancel** (press ↑ from the first row). Select it or press Ctrl+C to exit without saving. To use an unlisted model, select **Enter model ID manually...** above Cancel (press ↑ twice from the first row). Submit a blank ID to return to the list. Some listed models may not support Chat Completions. If a check fails, choose another model without re-entering your key. The key must have permission to list models.

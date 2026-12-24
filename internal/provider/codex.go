@@ -16,13 +16,16 @@ import (
 	"github.com/fish0373/argless/internal/shell"
 )
 
-// Keep the user's Codex login, but never forward API credentials, provider
-// overrides or the calling project's working directory to the CLI.
 func codexCommand(ctx context.Context, path, dir string, args ...string) *exec.Cmd {
+	return subscriptionCommand(ctx, path, dir, "CODEX_HOME", args...)
+}
+
+// Keep CLI login access without inheriting API credentials or provider overrides.
+func subscriptionCommand(ctx context.Context, path, dir, configEnv string, args ...string) *exec.Cmd {
 	cmd := exec.CommandContext(ctx, path, args...)
 	cmd.Dir = dir
 	cmd.Env = []string{"PWD=" + dir}
-	for _, name := range []string{"HOME", "PATH", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", "CODEX_HOME", "XDG_CONFIG_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"} {
+	for _, name := range []string{"HOME", "PATH", "USER", "LOGNAME", "LANG", "LC_ALL", "TMPDIR", configEnv, "XDG_CONFIG_HOME", "XDG_RUNTIME_DIR", "DBUS_SESSION_BUS_ADDRESS", "SSL_CERT_FILE", "SSL_CERT_DIR", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY"} {
 		if v, ok := os.LookupEnv(name); ok {
 			cmd.Env = append(cmd.Env, name+"="+v)
 		}

@@ -57,17 +57,18 @@ func Initialize(action string) error {
 	}
 	fmt.Fprintln(os.Stderr, "Saved ~/.argless/config.yaml")
 	if os.Getenv("ARGLESS_BASE_URL") != "" {
-		fmt.Fprintln(os.Stderr, "ARGLESS_BASE_URL overrides API providers only. Codex CLI ignores it.")
+		fmt.Fprintln(os.Stderr, "ARGLESS_BASE_URL overrides API providers only. Subscription providers ignore it.")
 	}
 	return nil
 }
 
-var providerIDs = []string{"openai", "google", "anthropic", "codex"}
+var providerIDs = []string{"openai", "google", "anthropic", "codex", "claude"}
 var providerLabels = map[string]string{
 	"openai":    "OpenAI (API)",
 	"google":    "Google Gemini (API)",
 	"anthropic": "Anthropic (API)",
 	"codex":     "Codex CLI (Subscription)",
+	"claude":    "Claude Code (Subscription)",
 }
 
 func configure(ask func(string, bool) (string, error), pick menu.Picker) error {
@@ -109,8 +110,8 @@ func configureProvider(fields *settings.Document, debug settings.Debug, ask func
 	name := providerIDs[selected]
 	fmt.Fprintln(os.Stderr, "Provider:", labels[selected])
 	var key, model string
-	if name == "codex" {
-		model, err = chooseCodexModel(ask, pick)
+	if subscription(name) {
+		model, err = chooseSubscriptionModel(name, ask, pick)
 		if err != nil {
 			return err
 		}

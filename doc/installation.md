@@ -32,7 +32,7 @@ go install .
 argless --help
 ```
 
-In `argless init`, choose [Codex CLI with ChatGPT](providers.md#codex-cli-with-chatgpt) or an [API provider](providers.md#api-providers), then select a model. Run `argless config` to change these settings later.
+In `argless init`, choose [Claude Code or Codex CLI](providers.md) or an [API provider](providers.md#api-providers), then select a model. Run `argless config` to change these settings later.
 
 For an offline build from the source archive, use an installed Go toolchain that meets the minimum version. Run the following from the extracted directory.
 
